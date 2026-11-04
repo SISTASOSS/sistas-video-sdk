@@ -1,6 +1,6 @@
 # Sistas RTC iOS SDK — Swift Package Manager ile Kurulum
 
-**Sürüm:** 1.0.6 · **Platform:** iOS 13.0+ · **WebRTC:** M120 – M157
+**Sürüm:** 1.0.7 · **Platform:** iOS 13.0+ · **WebRTC:** M120 – M157
 
 ## 1. Paketi ekleyin
 
@@ -10,14 +10,14 @@ Xcode → **File ▸ Add Package Dependencies…**
 https://github.com/SISTASOSS/sistas-video-sdk
 ```
 
-- **Dependency Rule:** *Exact Version* → `1.0.6`
+- **Dependency Rule:** *Exact Version* → `1.0.7`
 - **Product:** `SistasWebrtcIOSSDK` → uygulama target'ına ekleyin.
 
 `Package.swift` kullanan projeler için:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/SISTASOSS/sistas-video-sdk", .exact("1.0.6"))
+    .package(url: "https://github.com/SISTASOSS/sistas-video-sdk", .exact("1.0.7"))
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -53,18 +53,18 @@ Uygulamanın kendi `AVAudioSession` (PlayAndRecord) ve CallKit kurulumu olduğu 
 
 ---
 
-## Yayınlayan için: yeni sürüm adımları
+## Yayınlayan için: yeni sürüm
 
-1. SDK reposunda `vX.Y.Z` tag'i atın → CI, dağıtım reposunun release'ine
-   `SistasSDK-iOS-vX.Y.Z.zip` ve `SistasSDK-iOS-vX.Y.Z.checksum.txt` yükler.
-2. Dağıtım reposunun kökündeki `Package.swift` içinde `url` ve `checksum` değerlerini
-   güncelleyin (checksum = `.checksum.txt` içeriği).
-3. Commit'leyip push edin. CI release'i oluştururken dağıtım reposunda `vX.Y.Z` tag'ini
-   **eski** commit'e atmış olur; SPM bu tag'i kullandığı için tag'i yeni commit'e taşıyın
-   (release ve asset'ler korunur):
+SDK reposunda (`SistasRTCIOSSDK`) sürüm tag'ini push etmek yeterlidir:
 
-   ```bash
-   git tag -f vX.Y.Z && git push -f origin vX.Y.Z
-   ```
+```bash
+git tag vX.Y.Z && git push origin vX.Y.Z
+```
 
-   SPM `v` önekli tag'leri sürüm olarak tanır (`vX.Y.Z` → `X.Y.Z`).
+CI otomatik olarak: XCFramework'ü derler → bu repoda `Package.swift` (url + checksum) ve
+README'yi günceller → commit'ler → `vX.Y.Z` tag'ini bu commit'e atar → release'i oluşturup
+zip ve checksum dosyalarını yükler.
+
+- Tag biçimi **vX.Y.Z** olmalıdır (SPM dört haneli sürümü tanımaz).
+- Bu repodaki `Package.swift` ve `README.md` CI tarafından yazılır; elle düzenlemeyin.
+  Kaynağı SDK reposundaki `Distribution/` klasörüdür.
