@@ -29,7 +29,7 @@ let package = Package(
         .binaryTarget(
             name: "SistasWebrtcIOSSDK",
             url: "https://github.com/SISTASOSS/sistas-video-sdk/releases/download/v1.0.6/SistasSDK-iOS-v1.0.6.zip",
-            checksum: "7042ec0c4e5e13a7436224c6a6a0854c40b729a20617b940f22761d17a35d7bb"
+            checksum: "2f36059ad6f89238293820505e777f11d6b04df4da00a1b99750e19d4869faae"
         )
     ]
 )
