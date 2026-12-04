@@ -1,6 +1,10 @@
 # Sistas RTC iOS SDK — Swift Package Manager ile Kurulum
 
-**Sürüm:** 1.0.7 · **Platform:** iOS 13.0+ · **WebRTC:** M120 – M157
+**Sürüm:** 1.0.8 · **Platform:** iOS 13.0+ · **WebRTC:** M120 – M157
+
+- 📘 **Entegrasyon rehberi** (API, CallKit, hata kodları): [docs/IOS_README.md](docs/IOS_README.md)
+- 📝 **Sürüm notları:** [Releases](../../releases) — her sürümün değişiklikleri release sayfasındadır.
+  Yeni sürümlerden haberdar olmak için: **Watch ▸ Custom ▸ Releases**.
 
 ## 1. Paketi ekleyin
 
@@ -10,14 +14,14 @@ Xcode → **File ▸ Add Package Dependencies…**
 https://github.com/SISTASOSS/sistas-video-sdk
 ```
 
-- **Dependency Rule:** *Exact Version* → `1.0.7`
+- **Dependency Rule:** *Exact Version* → `1.0.8`
 - **Product:** `SistasWebrtcIOSSDK` → uygulama target'ına ekleyin.
 
 `Package.swift` kullanan projeler için:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/SISTASOSS/sistas-video-sdk", .exact("1.0.7"))
+    .package(url: "https://github.com/SISTASOSS/sistas-video-sdk", .exact("1.0.8"))
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -66,5 +70,8 @@ README'yi günceller → commit'ler → `vX.Y.Z` tag'ini bu commit'e atar → re
 zip ve checksum dosyalarını yükler.
 
 - Tag biçimi **vX.Y.Z** olmalıdır (SPM dört haneli sürümü tanımaz).
+- Release açıklaması SDK reposundaki `SistasWebrtcIOSSDK/RELEASE_NOTES_vX.Y.Z.md` dosyasından
+  alınır; entegrasyon rehberi `SistasWebrtcIOSSDK/IOS_README.md` → `docs/IOS_README.md`
+  olarak kopyalanır. Tag'den önce ikisini de güncelleyin.
 - Bu repodaki `Package.swift` ve `README.md` CI tarafından yazılır; elle düzenlemeyin.
   Kaynağı SDK reposundaki `Distribution/` klasörüdür.
